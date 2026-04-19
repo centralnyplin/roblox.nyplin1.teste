@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nyplin AI Chat</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="auth-view" class="auth-shell">
+      <section class="auth-card">
+        <h1>Nyplin AI</h1>
+        <p>Faça login para conversar e gerar imagens.</p>
+
+        <form id="login-form" class="stack">
+          <label>
+            Email
+            <input type="email" id="login-email" required />
+          </label>
+          <label>
+            Senha
+            <input type="password" id="login-password" required />
+          </label>
+          <button type="submit">Entrar</button>
+        </form>
+
+        <hr />
+
+        <form id="register-form" class="stack">
+          <h2>Criar conta</h2>
+          <label>
+            Nome
+            <input type="text" id="register-name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="register-email" required />
+          </label>
+          <label>
+            Senha
+            <input type="password" id="register-password" required minlength="4" />
+          </label>
+          <button type="submit">Cadastrar</button>
+        </form>
+
+        <small>Admin padrão: <strong>central.nyplin@gmail.com</strong> / senha <strong>Admin@123</strong>.</small>
+      </section>
+    </div>
+
+    <div id="app-view" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand-row">
+          <div class="brand">Nyplin AI</div>
+          <button id="logout" class="ghost-btn">Sair</button>
+        </div>
+
+        <button id="new-chat" class="new-chat-btn">+ Novo chat</button>
+        <ul class="chat-history" id="chat-history"></ul>
+
+        <section id="admin-panel" class="admin-panel hidden">
+          <h3>Painel Admin</h3>
+          <p>Gerir utilizadores e ver chats.</p>
+          <select id="admin-user-filter"></select>
+          <div id="admin-chats" class="admin-chats"></div>
+          <div id="admin-users" class="admin-users"></div>
+        </section>
+      </aside>
+
+      <main class="chat-area">
+        <header class="chat-header">
+          <h1>Assistente de Inteligência Artificial</h1>
+          <p id="welcome-text">Converse, peça código e gere imagens com <code>/imagem seu prompt</code>.</p>
+        </header>
+
+        <section id="messages" class="messages" aria-live="polite"></section>
+
+        <form id="chat-form" class="chat-form">
+          <textarea id="user-input" placeholder="Escreva sua pergunta..." rows="1" required></textarea>
+          <button type="submit">Enviar</button>
+        </form>
+      </main>
+    </div>
+
+    <template id="message-template">
+      <article class="message">
+        <div class="avatar"></div>
+        <div class="bubble"></div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
